@@ -1,0 +1,29 @@
+M5 RETAIL SALES FORECASTING — FEATURE ENGINEERING REPORT
+==============================================================================
+Elapsed time:   87.6 seconds
+System RAM:     3.74 GB available / 15.44 GB total
+Input Parquet:  C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\processed\m5_sales_cleaned.parquet
+Train Parquet:  C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\processed\train_features.parquet
+Val Parquet:    C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\processed\val_features.parquet
+
+1. FEATURE SET SUMMARY
+------------------------------------------------------------------------------
+Total columns:  38
+- Lag features:       sales_lag_1, sales_lag_7, sales_lag_28
+- Rolling means:      sales_rolling_mean_7, sales_rolling_mean_28 (shifted by 1 day)
+- Date/time features: wday, day_of_week, day, week_of_year, month, year, day_of_year, is_weekend, is_month_start, is_month_end
+- Calendar features:  snap, has_event, has_event_2, is_event_sporting/cultural/national/religious
+- Price features:     sell_price, price_missing, price_lag_7, price_change_7, price_rolling_mean_28, price_rel_28
+
+2. LEAKAGE PREVENTION & MISSING LAG HANDLING
+------------------------------------------------------------------------------
+- Processed store-by-store and sorted chronologically by (id, d_num).
+- Target shifted by 1 day before computing rolling means.
+- Dropped 853,720 initial 28-day burn-in rows with missing lag/rolling values.
+- Chronological split: Train d_num <= 1885, Validation d_num > 1885 (28 days).
+
+3. OUTPUT VALIDATION
+------------------------------------------------------------------------------
+Train: 44,320,517 rows x 38 cols | d_num 29..1885 | lag_nulls=0 | size=323.78 MB
+Val:   853,720 rows x 38 cols | d_num 1886..1913 | lag_nulls=0 | size=4.37 MB
+Validation status: PASS

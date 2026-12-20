@@ -1,0 +1,4 @@
+model,is_candidate,MAE,RMSE,WAPE,train_time_sec,model_size_mb,notes
+Naive_Lag_7,False,1.205351871808087,2.660111796733238,86.93903310674149,0.0,0.0,Reference baseline (previous week same-day sales)
+RandomForestRegressor,True,0.9783114037112294,1.9406200910943214,70.5631687354241,59.33,0.0,"n_estimators=60, max_depth=16, min_samples_leaf=20, max_features='sqrt'"
+XGBRegressor,True,0.9712097302852692,1.9241816804518785,70.05094269128425,8.96,0.36,"tree_method='hist', n_estimators=350 (best_iter=96), max_depth=8, lr=0.05"

@@ -1,0 +1,43 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+*.log
+
+# Large raw datasets (exceed GitHub 100 MB limit)
+data/raw/*.csv
+data/raw/*.zip
+
+# Large intermediate processed datasets (exceed GitHub 100 MB limit)
+# Keep data/processed/val_features.parquet (~4.37 MB) for Streamlit deployment
+data/processed/m5_sales_cleaned.parquet
+data/processed/train_features.parquet
+
+# Optional stale/legacy report
+outputs/model_evaluation_report.txt
+

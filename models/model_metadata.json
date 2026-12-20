@@ -1,0 +1,107 @@
+{
+  "best_model_name": "XGBRegressor",
+  "model_path": "C:\\Users\\Govind Singh\\Desktop\\Retail_Sales_Forecasting\\models\\best_model.joblib",
+  "model_size_mb": 0.36,
+  "validation_metrics": {
+    "MAE": 0.9712097302852692,
+    "RMSE": 1.9241816804518785,
+    "WAPE": 70.05094269128425
+  },
+  "feature_cols": [
+    "sales_lag_1",
+    "sales_lag_7",
+    "sales_lag_28",
+    "sales_rolling_mean_7",
+    "sales_rolling_mean_28",
+    "wday",
+    "day_of_week",
+    "day",
+    "week_of_year",
+    "month",
+    "year",
+    "day_of_year",
+    "is_weekend",
+    "is_month_start",
+    "is_month_end",
+    "snap",
+    "has_event",
+    "has_event_2",
+    "is_event_sporting",
+    "is_event_cultural",
+    "is_event_national",
+    "is_event_religious",
+    "sell_price",
+    "price_missing",
+    "price_lag_7",
+    "price_change_7",
+    "price_rolling_mean_28",
+    "price_rel_28",
+    "dept_id_enc",
+    "cat_id_enc",
+    "store_id_enc",
+    "state_id_enc"
+  ],
+  "categorical_encoders": {
+    "dept_id": {
+      "FOODS_1": 0,
+      "FOODS_2": 1,
+      "FOODS_3": 2,
+      "HOBBIES_1": 3,
+      "HOBBIES_2": 4,
+      "HOUSEHOLD_1": 5,
+      "HOUSEHOLD_2": 6
+    },
+    "cat_id": {
+      "FOODS": 0,
+      "HOBBIES": 1,
+      "HOUSEHOLD": 2
+    },
+    "store_id": {
+      "CA_1": 0,
+      "CA_2": 1,
+      "CA_3": 2,
+      "CA_4": 3,
+      "TX_1": 4,
+      "TX_2": 5,
+      "TX_3": 6,
+      "WI_1": 7,
+      "WI_2": 8,
+      "WI_3": 9
+    },
+    "state_id": {
+      "CA": 0,
+      "TX": 1,
+      "WI": 2
+    }
+  },
+  "splits": {
+    "fit_d_num": [
+      1521,
+      1857
+    ],
+    "inner_es_d_num": [
+      1858,
+      1885
+    ],
+    "val_d_num": [
+      1886,
+      1913
+    ]
+  },
+  "train_config": {
+    "train_window_days": 365,
+    "inner_val_days": 28,
+    "max_fit_rows": 1500000,
+    "max_es_rows": 300000,
+    "rf_estimators": 60,
+    "rf_max_depth": 16,
+    "rf_min_samples_leaf": 20,
+    "rf_n_jobs": 2,
+    "xgb_estimators": 350,
+    "xgb_max_depth": 8,
+    "xgb_lr": 0.05,
+    "xgb_n_jobs": 4,
+    "seed": 42
+  },
+  "trained_at": "2026-12-19T14:46:58"
+}

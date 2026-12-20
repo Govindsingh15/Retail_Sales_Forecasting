@@ -1,0 +1,181 @@
+M5 FORECASTING ACCURACY DATASET INSPECTION REPORT
+Data directory: C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\raw
+Output file:    C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\outputs\dataset_summary.txt
+Pandas version: 3.1.2
+NumPy version:  2.5.5
+
+
+==============================================================================
+FILE: calendar.csv
+Description: Daily calendar details, dates, SNAP flags, and special events.
+Disk size: 101.04 KB | Chunksize used: 5,000 | Compact in-memory footprint (sum of chunks, shallow): 138.57 KB
+Shape: 1,969 rows x 14 columns
+Note: Date range: 2011-01-29 to 2016-06-19
+Note: Day index range: d_1 to d_1969
+
+Data Types:
+    - date: str (read as object)
+    - wm_yr_wk: int64 (read as Int16)
+    - weekday: str (read as object)
+    - wday: int64 (read as Int8)
+    - month: int64 (read as Int8)
+    - year: int64 (read as Int16)
+    - d: str (read as object)
+    - event_name_1: str (read as object)
+    - event_type_1: str (read as object)
+    - event_name_2: str (read as object)
+    - event_type_2: str (read as object)
+    - snap_CA: int64 (read as Int8)
+    - snap_TX: int64 (read as Int8)
+    - snap_WI: int64 (read as Int8)
+
+Sample Records (first 3 rows):
+        date  wm_yr_wk  weekday  wday  month  year   d event_name_1 event_type_1 event_name_2 event_type_2  snap_CA  snap_TX  snap_WI
+  2011-01-29     11101 Saturday     1      1  2011 d_1          NaN          NaN          NaN          NaN        0        0        0
+  2011-01-30     11101   Sunday     2      1  2011 d_2          NaN          NaN          NaN          NaN        0        0        0
+  2011-01-31     11101   Monday     3      1  2011 d_3          NaN          NaN          NaN          NaN        0        0        0
+
+Missing Values:
+  Total missing cells: 7,542 across 4 column(s):
+    - event_type_2: 1,964 (99.75%)
+    - event_name_2: 1,964 (99.75%)
+    - event_type_1: 1,807 (91.77%)
+    - event_name_1: 1,807 (91.77%)
+
+Duplicate Check (exact 64-bit hash-based across chunks):
+  Duplicate full rows: 0
+  Duplicate key rows (date, d): 0
+
+
+==============================================================================
+FILE: sales_train_validation.csv
+Description: Historical daily unit sales per product & store (d_1 to d_1913).
+Disk size: 114.45 MB | Chunksize used: 5,000 | Compact in-memory footprint (sum of chunks, shallow): 223.90 MB
+Shape: 30,490 rows x 1,919 columns
+Note: Daily sales columns: 1913 (d_1 to d_1913)
+
+Data Types:
+  ID / metadata columns:
+    - id: str (read as object)
+    - item_id: str (read as object)
+    - dept_id: str (read as object)
+    - cat_id: str (read as object)
+    - store_id: str (read as object)
+    - state_id: str (read as object)
+  Time-series / forecast columns (1913 cols: d_1 .. d_1913):
+    - inferred dtype(s): int64 (read as float32)
+
+Sample Records (first 3 rows):
+  (Showing first 9 and last 3 of 1919 columns for readability)
+                             id       item_id   dept_id  cat_id store_id state_id  d_1  d_2  d_3 ...  d_1911  d_1912  d_1913
+  HOBBIES_1_001_CA_1_validation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    0    0    0 ...       0       1       1
+  HOBBIES_1_002_CA_1_validation HOBBIES_1_002 HOBBIES_1 HOBBIES     CA_1       CA    0    0    0 ...       0       0       0
+  HOBBIES_1_003_CA_1_validation HOBBIES_1_003 HOBBIES_1 HOBBIES     CA_1       CA    0    0    0 ...       1       1       1
+
+Missing Values:
+  None (0 missing values across all columns).
+
+Duplicate Check (exact 64-bit hash-based across chunks):
+  Duplicate full rows: 0
+  Duplicate key rows (id): 0
+
+
+==============================================================================
+FILE: sales_train_evaluation.csv
+Description: Extended historical daily unit sales including validation window (d_1 to d_1941).
+Disk size: 116.10 MB | Chunksize used: 5,000 | Compact in-memory footprint (sum of chunks, shallow): 227.15 MB
+Shape: 30,490 rows x 1,947 columns
+Note: Daily sales columns: 1941 (d_1 to d_1941)
+
+Data Types:
+  ID / metadata columns:
+    - id: str (read as object)
+    - item_id: str (read as object)
+    - dept_id: str (read as object)
+    - cat_id: str (read as object)
+    - store_id: str (read as object)
+    - state_id: str (read as object)
+  Time-series / forecast columns (1941 cols: d_1 .. d_1941):
+    - inferred dtype(s): int64 (read as float32)
+
+Sample Records (first 3 rows):
+  (Showing first 9 and last 3 of 1947 columns for readability)
+                             id       item_id   dept_id  cat_id store_id state_id  d_1  d_2  d_3 ...  d_1939  d_1940  d_1941
+  HOBBIES_1_001_CA_1_evaluation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    0    0    0 ...       3       0       1
+  HOBBIES_1_002_CA_1_evaluation HOBBIES_1_002 HOBBIES_1 HOBBIES     CA_1       CA    0    0    0 ...       0       0       0
+  HOBBIES_1_003_CA_1_evaluation HOBBIES_1_003 HOBBIES_1 HOBBIES     CA_1       CA    0    0    0 ...       3       0       1
+
+Missing Values:
+  None (0 missing values across all columns).
+
+Duplicate Check (exact 64-bit hash-based across chunks):
+  Duplicate full rows: 0
+  Duplicate key rows (id): 0
+
+
+==============================================================================
+FILE: sell_prices.csv
+Description: Weekly product selling prices per store.
+Disk size: 193.97 MB | Chunksize used: 500,000 | Compact in-memory footprint (sum of chunks, shallow): 150.06 MB
+Shape: 6,841,121 rows x 4 columns
+Note: Week ID range (wm_yr_wk): 11101 to 11621
+Note: Price range (sell_price): $0.01 to $107.32
+
+Data Types:
+    - store_id: str (read as object)
+    - item_id: str (read as object)
+    - wm_yr_wk: int64 (read as Int16)
+    - sell_price: float64 (read as float32)
+
+Sample Records (first 3 rows):
+  store_id       item_id  wm_yr_wk  sell_price
+      CA_1 HOBBIES_1_001     11325        9.58
+      CA_1 HOBBIES_1_001     11326        9.58
+      CA_1 HOBBIES_1_001     11327        8.26
+
+Missing Values:
+  None (0 missing values across all columns).
+
+Duplicate Check (exact 64-bit hash-based across chunks):
+  Duplicate full rows: 0
+  Duplicate key rows (store_id, item_id, wm_yr_wk): 0
+
+
+==============================================================================
+FILE: sample_submission.csv
+Description: Required submission template with 28 forecast columns (F1 to F28).
+Disk size: 4.99 MB | Chunksize used: 10,000 | Compact in-memory footprint (sum of chunks, shallow): 3.72 MB
+Shape: 60,980 rows x 29 columns
+Note: Forecast horizon columns: 28 (F1 to F28)
+
+Data Types:
+  ID / metadata columns:
+    - id: str (read as object)
+  Time-series / forecast columns (28 cols: F1 .. F28):
+    - inferred dtype(s): int64 (read as Int8)
+
+Sample Records (first 3 rows):
+  (Showing first 9 and last 3 of 29 columns for readability)
+                             id  F1  F2  F3  F4  F5  F6  F7  F8 ...  F26  F27  F28
+  HOBBIES_1_001_CA_1_validation   0   0   0   0   0   0   0   0 ...    0    0    0
+  HOBBIES_1_002_CA_1_validation   0   0   0   0   0   0   0   0 ...    0    0    0
+  HOBBIES_1_003_CA_1_validation   0   0   0   0   0   0   0   0 ...    0    0    0
+
+Missing Values:
+  None (0 missing values across all columns).
+
+Duplicate Check (exact 64-bit hash-based across chunks):
+  Duplicate full rows: 0
+  Duplicate key rows (id): 0
+
+
+==============================================================================
+QUICK OVERVIEW SUMMARY
+File                                   Rows   Cols       Size      Missing   Dup Rows
+------------------------------------------------------------------------------------
+calendar.csv                          1,969     14  101.04 KB        7,542          0
+sales_train_validation.csv           30,490  1,919  114.45 MB            0          0
+sales_train_evaluation.csv           30,490  1,947  116.10 MB            0          0
+sell_prices.csv                   6,841,121      4  193.97 MB            0          0
+sample_submission.csv                60,980     29    4.99 MB            0          0
+==============================================================================

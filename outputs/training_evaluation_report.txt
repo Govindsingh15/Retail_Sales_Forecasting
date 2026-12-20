@@ -1,0 +1,54 @@
+M5 RETAIL SALES FORECASTING — MODEL TRAINING & EVALUATION REPORT
+==============================================================================
+Timestamp:         2026-12-19T14:46:58
+Elapsed time:      82.3 seconds
+System RAM:        4.85 GB start / 4.11 GB end (total 15.44 GB)
+Train parquet:     C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\processed\train_features.parquet
+Val parquet:       C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\processed\val_features.parquet
+Best model saved:  C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\models\best_model.joblib (0.36 MB)
+Metadata saved:    C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\models\model_metadata.json
+
+1. CHRONOLOGICAL SPLIT & LEAKAGE PREVENTION
+------------------------------------------------------------------------------
+- Fit window:           d_num 1521..1857 (1,500,000 max rows, float32)
+- Inner ES window:      d_num 1858..1885 (300,000 max rows, XGBoost only)
+- External validation:  d_num 1886..1913 (853,720 rows, all 10 stores)
+- Features used:        32 (28 numeric + 4 encoded categorical)
+- Excluded from X:      id, item_id, date, d_num, wm_yr_wk, sales
+- Encoders fit solely on training data; unknown categories mapped to -1.
+- Negative sales predictions clipped to 0.
+
+2. MODEL COMPARISON (EXTERNAL VALIDATION SET)
+------------------------------------------------------------------------------
+Model                           MAE       RMSE   WAPE (%)   Time (s)
+Naive_Lag_7                  1.2054     2.6601      86.94        0.0
+RandomForestRegressor        0.9783     1.9406      70.56       59.3
+XGBRegressor                 0.9712     1.9242      70.05        9.0
+
+3. SELECTED BEST MODEL
+------------------------------------------------------------------------------
+Winner: XGBRegressor (lowest validation WAPE)
+Item-day metrics: MAE=0.9712 | RMSE=1.9242 | WAPE=70.05%
+Daily aggregate:  MAE=1376.12 | RMSE=1741.56 | WAPE=3.26%
+
+4. TOP 10 FEATURE IMPORTANCES (XGBRegressor)
+------------------------------------------------------------------------------
+  - sales_rolling_mean_7     0.43948
+  - sales_rolling_mean_28    0.24871
+  - sales_lag_1              0.05809
+  - sales_lag_7              0.03186
+  - sales_lag_28             0.02824
+  - price_rolling_mean_28    0.01476
+  - wday                     0.01375
+  - sell_price               0.01309
+  - day_of_week              0.01073
+  - snap                     0.01020
+
+5. OUTPUT ARTIFACTS
+------------------------------------------------------------------------------
+- C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\models\best_model.joblib
+- C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\models\model_metadata.json
+- C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\outputs\model_comparison.csv
+- C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\outputs\validation_daily_forecast.csv
+- C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\outputs\model_comparison_plot.png
+- C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\outputs\training_evaluation_report.txt

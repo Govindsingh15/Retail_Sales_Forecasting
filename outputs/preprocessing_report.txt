@@ -1,0 +1,59 @@
+M5 RETAIL SALES FORECASTING — DATA PREPROCESSING REPORT
+==============================================================================
+Elapsed time:     99.1 seconds
+Output Parquet:   C:\Users\Govind Singh\Desktop\Retail_Sales_Forecasting\data\processed\m5_sales_cleaned.parquet
+Raw CSVs touched: NONE (read-only)
+
+1. INPUT VALIDATION
+------------------------------------------------------------------------------
+calendar.csv: 1,969 rows | dup rows=0, dup d=0, dup date=0
+  Raw missing event counts: {'event_name_1': 1807, 'event_type_1': 1807, 'event_name_2': 1964, 'event_type_2': 1964}
+sell_prices.csv: 6,841,121 raw rows | 6,597,201 train-val week rows | missing=0, non_positive=0, dup_keys=0
+  Internal price-week gaps after launch: 0 pairs (0 week-rows)
+  Price range: $0.01 - $107.32 (mean $4.41)
+sales_train_validation.csv: 30,490 series x 1,913 days = 58,327,370 raw long rows | missing=0, negative=0, dup_ids=0
+
+2. PREPROCESSING & LEAKAGE-PREVENTION DECISIONS
+------------------------------------------------------------------------------
+- Wide-to-long streaming: melted 1,000 series per chunk (store-grouped) to stay low-RAM.
+- Excluded sales_train_evaluation.csv (d_1914..d_1941) to avoid future target leakage.
+- Filtered sell_prices.csv to train-val weeks only (d_1..d_1913).
+- Calendar missing events (event_name_1/2, event_type_1/2) filled with explicit 'None' + has_event flag.
+- Date column parsed to datetime and stored as Arrow date32; added d_num, day_of_week, day, is_weekend.
+- Replaced snap_CA/snap_TX/snap_WI with a single state-matched 'snap' column (int8).
+- Pre-launch missing prices (wm_yr_wk < first sell_price week) with sales == 0 were dropped:
+    * Dropped pre-launch zero-sales rows:        12,299,413
+    * Kept pre-launch non-zero sales rows:       0
+    * Kept post-launch missing-price rows (NaN): 0
+- No backward-fill (bfill), no global mean/median imputation, no artificial sales created.
+- Sorted chronologically by (store_id, item_id, d_num) for safe future lag/rolling features.
+- Saved with Snappy compression + dictionary encoding + compact ints/float32.
+
+3. FINAL PARQUET SUMMARY & VALIDATION
+------------------------------------------------------------------------------
+Rows:          46,027,957 (reduced from 58,327,370, -21.09%)
+Columns:       25
+Unique series: 30,490
+Date range:    2011-01-29 to 2016-04-24
+Row groups:    68
+Total sales:   65,695,409 (raw: 65,695,409)
+Negative vals: 0
+Non-zero nulls: None
+Disk size:     172.35 MB (vs 308.52 MB raw CSVs combined)
+
+Validation Checks:
+  [PASS] row_count_matches
+  [PASS] sales_sum_matches
+  [PASS] no_negative_sales
+  [PASS] min_date_matches
+  [PASS] max_date_matches
+  [PASS] unique_series_30490
+  [PASS] no_unexpected_nulls
+
+Sample Rows (first 5 rows read back from Parquet):
+                           id       item_id   dept_id  cat_id store_id state_id  d_num       date  wm_yr_wk   weekday  wday  day_of_week  day  month  year  is_weekend event_name_1 event_type_1 event_name_2 event_type_2  has_event  snap  sell_price  price_missing  sales
+HOBBIES_1_001_CA_1_validation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    897 2013-07-13     11325  Saturday     1            5   13      7  2013           1         None         None         None         None          0     0        9.58              0      0
+HOBBIES_1_001_CA_1_validation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    898 2013-07-14     11325    Sunday     2            6   14      7  2013           1         None         None         None         None          0     0        9.58              0      0
+HOBBIES_1_001_CA_1_validation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    899 2013-07-15     11325    Monday     3            0   15      7  2013           0         None         None         None         None          0     0        9.58              0      0
+HOBBIES_1_001_CA_1_validation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    900 2013-07-16     11325   Tuesday     4            1   16      7  2013           0         None         None         None         None          0     0        9.58              0      0
+HOBBIES_1_001_CA_1_validation HOBBIES_1_001 HOBBIES_1 HOBBIES     CA_1       CA    901 2013-07-17     11325 Wednesday     5            2   17      7  2013           0         None         None         None         None          0     0        9.58              0      0

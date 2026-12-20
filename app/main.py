@@ -755,49 +755,52 @@ def main() -> None:
         }
 
         /* High-Contrast Light KPI Cards (readable in both light & dark themes) */
-        div[data-testid="stMetric"] {
-            background-color: #f8fafc !important;
+        [data-testid="stMetric"] {
+            background-color: #ffffff !important;
+            color: #111111 !important;
             border: 1px solid #cbd5e1 !important;
             border-radius: 10px !important;
-            padding: 14px 18px !important;
-            min-height: 104px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+            padding: 16px 18px !important;
+            min-height: 112px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
             display: flex;
             flex-direction: column;
             justify-content: center;
+            gap: 4px;
         }
-        div[data-testid="stMetricLabel"],
-        div[data-testid="stMetricLabel"] p,
-        div[data-testid="stMetricLabel"] div,
-        div[data-testid="stMetricLabel"] label {
-            color: #334155 !important;
-            font-size: 0.80rem !important;
+        [data-testid="stMetric"] [data-testid="stMetricLabel"],
+        [data-testid="stMetric"] [data-testid="stMetricLabel"] *,
+        [data-testid="stMetric"] [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"] p {
+            color: #222222 !important;
+            font-size: 0.84rem !important;
             font-weight: 600 !important;
             letter-spacing: 0.015em;
-            line-height: 1.3;
+            line-height: 1.35;
+            opacity: 1 !important;
             white-space: normal !important;
         }
-        div[data-testid="stMetricValue"],
-        div[data-testid="stMetricValue"] div,
-        div[data-testid="stMetricValue"] p {
-            color: #0f172a !important;
-            font-size: 1.55rem !important;
+        [data-testid="stMetric"] [data-testid="stMetricValue"],
+        [data-testid="stMetric"] [data-testid="stMetricValue"] *,
+        [data-testid="stMetric"] [data-testid="stMetricValue"] [data-testid="stMarkdownContainer"] p {
+            color: #111111 !important;
+            font-size: 1.60rem !important;
             font-weight: 700 !important;
             line-height: 1.25;
+            opacity: 1 !important;
             font-variant-numeric: tabular-nums;
         }
-        div[data-testid="stMetricDelta"],
-        div[data-testid="stMetricDelta"] div,
-        div[data-testid="stMetricDelta"] span,
-        div[data-testid="stMetricDelta"] p {
-            color: #475569 !important;
-            font-size: 0.78rem !important;
+        [data-testid="stMetric"] [data-testid="stMetricDelta"],
+        [data-testid="stMetric"] [data-testid="stMetricDelta"] *,
+        [data-testid="stMetric"] [data-testid="stMetricDelta"] [data-testid="stMarkdownContainer"] p {
+            color: #374151 !important;
+            font-size: 0.80rem !important;
             font-weight: 600 !important;
-            line-height: 1.2;
+            line-height: 1.25;
+            opacity: 1 !important;
         }
-        div[data-testid="stMetricDelta"] svg {
-            fill: #475569 !important;
-            stroke: #475569 !important;
+        [data-testid="stMetric"] [data-testid="stMetricDelta"] svg {
+            fill: #374151 !important;
+            stroke: #374151 !important;
         }
 
         /* Consistent Sidebar Controls & Model Info Card */

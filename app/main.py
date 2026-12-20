@@ -437,9 +437,18 @@ def plot_sales_overview(daily_df: pd.DataFrame, title: str) -> go.Figure:
         )
 
     y_range = compute_y_axis_range(y_series)
+    xaxis_cfg: Dict[str, Any] = dict(
+        title="Date",
+        type="date",
+        tickformat="%b %d, %Y",
+        hoverformat="%Y-%m-%d",
+    )
+    if len(x_dates) <= 14:
+        xaxis_cfg["dtick"] = 86400000  # 1 day in ms; prevents sub-day HH:MM ticks
+
     fig.update_layout(
         title=title,
-        xaxis=dict(title="Date", type="date"),
+        xaxis=xaxis_cfg,
         yaxis=dict(title="Units Sold", range=y_range, rangemode="tozero"),
         hovermode="x unified",
         template="plotly_white",
@@ -493,7 +502,12 @@ def plot_historical_sales(hist_df: pd.DataFrame, title: str) -> go.Figure:
     y_range = compute_y_axis_range([y_sales, y_r7, y_r28])
     fig.update_layout(
         title=title,
-        xaxis=dict(title="Date", type="date"),
+        xaxis=dict(
+            title="Date",
+            type="date",
+            tickformat="%b %d, %Y",
+            hoverformat="%Y-%m-%d",
+        ),
         yaxis=dict(title="Units Sold", range=y_range, rangemode="tozero"),
         hovermode="x unified",
         template="plotly_white",
@@ -570,7 +584,12 @@ def plot_forecast_timeline(
     y_range = compute_y_axis_range(y_series)
     fig.update_layout(
         title=f"Sales Timeline: History → Validation → {horizon_days}-Day Future Forecast",
-        xaxis=dict(title="Date", type="date"),
+        xaxis=dict(
+            title="Date",
+            type="date",
+            tickformat="%b %d, %Y",
+            hoverformat="%Y-%m-%d",
+        ),
         yaxis=dict(title="Units Sold", range=y_range, rangemode="tozero"),
         hovermode="x unified",
         template="plotly_white",
